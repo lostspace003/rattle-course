@@ -1,0 +1,40 @@
+// Lab 7: five holes in the bank. Rattle finds them all. You close them.
+
+// HOLE 1: the plus. One coin more in a small box (a u8 ends at 255).
+#[total]
+fn one_more(coins: u8) -> u8 {
+    coins + 1
+}
+
+// HOLE 2: the middle. This line stood in Java for years.
+#[total]
+fn middle(low: u64, high: u64) -> u64
+    ensures { (low ≤ result) × (result ≤ high) }
+{
+    (low + high) / 2
+}
+
+// HOLE 3: the box. There are three accounts: 0, 1 and 2.
+#[total]
+fn account(list: [u64; 3], number: usize) -> u64 {
+    list[number]
+}
+
+// HOLE 4: the share. The bank gives money to all of its guests. How many came?
+#[total]
+fn share(money: u64, guests: u64) -> u64 {
+    money / guests
+}
+
+// HOLE 5: the belief. Somebody was very sure about this line.
+#[total]
+fn two_halves(a: u8, b: u8) -> u8 {
+    let (left, right) = (a / 2, b / 2);
+    prove! { left + right < 200 };
+    left + right
+}
+
+#[unconfined]
+fn main() {
+    println!("coins {}, middle {}, account {}, share {}, halves {}", one_more(7), middle(4, 8), account([10, 20, 30], 2), share(100, 4), two_halves(255, 255));
+}
