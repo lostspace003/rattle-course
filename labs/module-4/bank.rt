@@ -1,0 +1,39 @@
+// Lab 4: write promises for the bank. Gennoor Tech.
+// Look for YOUR TURN. The code inside the functions is right: don't change it.
+// Signs to copy:  ≤  (at most)   ≡  (the same)   →  (then)   ×  (and)
+
+fn transfer(from: &mut u64, to: &mut u64, amount: u64)
+    // Part A. YOUR TURN: two lines with requires. What must be true before anybody may call this?
+
+    // Part B. YOUR TURN: ensures. What is true afterwards?
+
+{
+    *from -= amount;
+    *to += amount;
+}
+
+fn try_transfer(from: &mut u64, to: &mut u64, amount: u64) -> bool
+    requires { to.old + amount ≤ 18446744073709551615 }
+    // Part C. YOUR TURN: ensures. What is true after a yes? And after a no?
+
+{
+    if *from < amount {
+        return false;
+    }
+    *from -= amount;
+    *to += amount;
+    true
+}
+
+#[unconfined]
+fn main() {
+    let mut anna: u64 = 100;
+    let mut ben: u64 = 50;
+    transfer(&mut anna, &mut ben, 30);
+    println!("Anna {}, Ben {}", anna, ben);
+
+    // Part D. YOUR TURN: a customer typed 500. Which of the two functions is right for this?
+    let typed: u64 = 500;
+    transfer(&mut anna, &mut ben, typed);
+    println!("Anna {}, Ben {}", anna, ben);
+}

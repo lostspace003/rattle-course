@@ -44,6 +44,7 @@ The last line should say `hello`. In our test (12 GB of memory, 8 processor thre
 | 1 | [Be the lazy one](labs/module-1), with a [step-by-step guide](labs/module-1/Lab%20guide.pdf) | Python 3.8 or newer |
 | 2 | [Break the messenger](labs/module-2), with a [step-by-step guide](labs/module-2/Lab%20guide.pdf) | Rattle |
 | 3 | [Find the missing money](labs/module-3), with a [step-by-step guide](labs/module-3/Lab%20guide.pdf) | Rattle |
+| 4 | [Catch the bad banks](labs/module-4), with a [step-by-step guide](labs/module-4/Lab%20guide.pdf) | Rattle |
 
 More labs are added as the modules come out. Stuck? See [COMMON-PROBLEMS.md](COMMON-PROBLEMS.md).
 
