@@ -1,0 +1,20 @@
+from Prim.Native.Nat use ℕ, ◌+◌
+from native.Bool use ltb
+from std.Bool use cond
+
+-- The dictionary of the bank. These lines never run. They say what is right.
+--   ltb a b      is a under b?
+--   cond c x y   if c is true, then x, if not, then y
+
+-- PART A. The rule of the bank: under 100 it costs 1, from 100 on it costs nothing.
+abbrev pub fee : ℕ → ℕ
+fee amount = 0
+
+-- PART C. The rule of the bank: who sends 1000 or more gets a gift of 5. All others get 0.
+-- An AI wrote this word, and the code in main.rt too. It builds. Is it right?
+abbrev pub gift : ℕ → ℕ
+gift amount = cond (ltb amount 1000) 5 0
+
+-- PART D. A new word: what a payment costs Anna, the amount and the fee together.
+abbrev pub cost : ℕ → ℕ
+cost amount = 0

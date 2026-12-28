@@ -1,0 +1,20 @@
+PART B. An AI wrote five promises for the fee. All five build with the right code.
+But some are empty: a wrong bank gets through too.
+
+The rule of the bank: under 100 it costs 1, from 100 on it costs nothing.
+
+Paper 1   ensures { (result ≡ 0) ⊎ (result ≡ 1) }
+Paper 2   ensures { (amount < 100 → result ≡ 1) × (100 ≤ amount → result ≡ 0) }
+Paper 3   ensures { amount < 100 → result ≡ 1 × 100 ≤ amount → result ≡ 0 }
+Paper 4   ensures { amount < 100 → result ≡ 1 }
+Paper 5   ensures { (amount < 100 × result ≡ 1) ⊎ (100 ≤ amount × result ≡ 0) }
+
+Write your answer behind each =
+  good       if no wrong bank gets through
+  a number   if it's empty: the fee of a wrong bank that always takes this number
+
+answer 1 =
+answer 2 =
+answer 3 =
+answer 4 =
+answer 5 =

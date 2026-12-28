@@ -1,0 +1,39 @@
+// Lab 5: the bank gets its own words. They are in specs/Lib.antt.
+
+// PART A. The code is right. Your word "fee" in specs/Lib.antt is still missing.
+#[total]
+fn fee(amount: u64) -> u64
+    ensures { result ≡ specs.fee amount }
+{
+    if amount < 100 { 1 } else { 0 }
+}
+
+// PART C. An AI wrote this code, and the word "gift" too. Check them with real numbers.
+#[total]
+fn gift(amount: u64) -> u64
+    ensures { result ≡ specs.gift amount }
+{
+    if amount < 1000 { 5 } else { 0 }
+}
+
+// PART D. Anna pays the amount and the fee. Say it: write one more ensures, for from.
+fn pay(from: &mut u64, to: &mut u64, bank: &mut u64, amount: u64)
+    requires { amount + 1 ≤ from.old }
+    requires { to.old + amount ≤ 18446744073709551615 }
+    requires { bank.old + 1 ≤ 18446744073709551615 }
+    ensures { to.new ≡ to.old + amount }
+    ensures { bank.new ≡ bank.old + specs.fee amount }
+{
+    let f = fee(amount);
+    *from -= amount + f;
+    *to += amount;
+    *bank += f;
+}
+
+#[unconfined]
+fn main() {
+    let (mut anna, mut ben, mut bank): (u64, u64, u64) = (100, 50, 0);
+    pay(&mut anna, &mut ben, &mut bank, 30);
+    println!("Anna {}, Ben {}, bank {}", anna, ben, bank);
+    println!("Gift for 30: {}, for 1000: {}", gift(30), gift(1000));
+}
