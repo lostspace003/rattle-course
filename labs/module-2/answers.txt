@@ -1,0 +1,7 @@
+# Write your answers after the = sign, then save.
+
+# Part B: the message shows two numbers after the word Writes. Which one belongs to YOUR changed code?
+B =
+
+# Part C: which number must the program give back when something went wrong?
+C =
