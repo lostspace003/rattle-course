@@ -50,6 +50,7 @@ The last line should say `hello`. In our test (12 GB of memory, 8 processor thre
 | 7 | [Five holes in the bank](labs/module-7), with a [step-by-step guide](labs/module-7/Lab%20guide.pdf) | Rattle |
 | 8 | [Three loops](labs/module-8), with a [step-by-step guide](labs/module-8/Lab%20guide.pdf) | Rattle |
 | 9 | [The inspector](labs/module-9), with a [step-by-step guide](labs/module-9/Lab%20guide.pdf) | Rattle |
+| 10 | [Final project: The agent and the gate](labs/module-10), with a [step-by-step guide](labs/module-10/Lab%20guide.pdf) | Rattle, Python 3 |
 
 More labs are added as the modules come out. Stuck? See [COMMON-PROBLEMS.md](COMMON-PROBLEMS.md).
 

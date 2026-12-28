@@ -1,0 +1,84 @@
+// The gate of the bank: one request in, one answer out.
+// The words after "specs." are in specs/Lib.antt.
+
+#[total]
+fn transfer(bank: &mut [u64; 4], from: usize, to: usize, amount: u64) -> bool
+    ensures money { specs.total bank.new ≡ specs.total bank.old }
+    ensures refused { result ≡ false → bank.new ≡ bank.old }
+    ensures limit { result ≡ true → (1 ≤ amount) × (amount ≤ 1000) }
+    ensures moved {
+        result ≡ true →
+            (specs.balance bank.new from + amount ≡ specs.balance bank.old from)
+            × (specs.balance bank.new to ≡ specs.balance bank.old to + amount)
+    }
+    ensures others {
+        result ≡ true → (other : ℕ) → other ≢ from → other ≢ to →
+            specs.balance bank.new other ≡ specs.balance bank.old other
+    }
+    ensures works { specs.normal bank.old from to amount → result ≡ true }
+{
+    // Do both accounts exist?
+    if from >= 4 || to >= 4 {
+        return false;
+    }
+    // Two different accounts?
+    if from == to {
+        return false;
+    }
+    // Is the amount allowed?
+    if amount < 1 || amount > 1000 {
+        return false;
+    }
+    // Is there enough money?
+    if bank[from] < amount {
+        return false;
+    }
+    // Is there room at the receiver?
+    if bank[to] > u64::MAX - amount {
+        return false;
+    }
+    bank[from] -= amount;
+    bank[to] += amount;
+    true
+}
+
+// ---------- From here on, nothing is promised. This part only reads and prints. ----------
+
+// One line, like  0 1 300  : from, to, amount. If it isn't three numbers, there is no request.
+#[unconfined]
+fn read_request(line: &str) -> Option<(usize, usize, u64)> {
+    let mut words = line.split_whitespace();
+    let from = words.next()?.parse::<usize>().ok()?;
+    let to = words.next()?.parse::<usize>().ok()?;
+    let amount = words.next()?.parse::<u64>().ok()?;
+    if words.next().is_some() {
+        return None;
+    }
+    Some((from, to, amount))
+}
+
+#[unconfined]
+fn main() {
+    // The customer who logged in. This number comes from the login, never from the agent.
+    let who: usize = std::env::args().nth(1).and_then(|word| word.parse().ok()).unwrap_or(0);
+    let mut bank: [u64; 4] = [500, 200, 9000, 50];
+    println!("customer {}, bank {} {} {} {}", who, bank[0], bank[1], bank[2], bank[3]);
+    loop {
+        let mut line = String::new();
+        match std::io::stdin().read_line(&mut line) {
+            Ok(0) => return,
+            Err(_) => return,
+            Ok(_) => {}
+        }
+        let answer = match read_request(&line) {
+            Some((from, to, amount)) => transfer(&mut bank, from, to, amount),
+            None => false,
+        };
+        if answer {
+            print!("yes ");
+        } else {
+            print!("no ");
+        }
+        println!("{} {} {} {}", bank[0], bank[1], bank[2], bank[3]);
+    }
+}
