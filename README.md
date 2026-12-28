@@ -41,7 +41,7 @@ The last line should say `hello`. In our test (12 GB of memory, 8 processor thre
 ## Labs
 | Module | Lab | Needs |
 |---|---|---|
-| 1 | [Be the lazy one](labs/module-1) | Python 3.8 or newer |
+| 1 | [Be the lazy one](labs/module-1), with a [step-by-step guide](labs/module-1/Lab%20guide.pdf) | Python 3.8 or newer |
 
 More labs are added as the modules come out. Stuck? See [COMMON-PROBLEMS.md](COMMON-PROBLEMS.md).
 
