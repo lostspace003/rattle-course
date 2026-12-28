@@ -1,0 +1,41 @@
+// Lab 6: the helper is switched off. Your answers go into proofs/Lib.antt.
+
+// PART A
+#[total]
+fn larger(x: u64, y: u64) -> u64
+    ensures { (x ≤ result) × (y ≤ result) }
+{
+    if x < y { y } else { x }
+}
+
+// PART B
+#[total]
+fn rest(balance: u64, amount: u64) -> u64
+    requires { amount ≤ balance }
+    ensures { result + amount ≡ balance }
+{
+    balance - amount
+}
+
+// PART C
+#[total]
+fn smaller(x: u64, y: u64) -> u64
+    ensures { (result ≤ x) × (result ≤ y) }
+{
+    if x < y { y } else { x }
+}
+
+// PART D
+#[total]
+fn fee(amount: u64) -> u64
+    ensures { result ≡ specs.fee amount }
+{
+    if amount < 100 { 1 } else { 0 }
+}
+
+// PART E
+#[unconfined]
+fn main() {
+    let left = rest(100, 30);
+    println!("larger {}, rest {}, smaller {}, fee {}", larger(3, 8), left, smaller(3, 8), fee(30));
+}

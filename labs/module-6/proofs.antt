@@ -1,0 +1,30 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+use Rattle.bank.crate.needs as needs
+from Rattle.bank.specs use fee
+from std.Logic use inl, inr
+-- PART E: the line that begins with "from" goes here
+
+-- PART A. Rattle asks, and you don't know yet. So here is a question mark.
+pub larger-returns {𝓁} : needs.larger-returns-goal {𝓁}
+larger-returns known = ?
+
+-- PART B. This time without the helper. The answer is already on the table.
+pub rest-overflow_sub-result {𝓁} : needs.rest-overflow_sub-result-goal {𝓁}
+rest-overflow_sub-result known = ?
+
+pub rest-returns {𝓁} : needs.rest-returns-goal {𝓁}
+rest-returns known = grind_qf
+
+-- PART C. The helper says no. Read its example. Is this proof wrong, or the code?
+pub smaller-returns {𝓁} : needs.smaller-returns-goal {𝓁}
+smaller-returns known = grind_qf
+
+-- PART D. The helper says: the goal may hold. What can't it see?
+pub fee-returns {𝓁} : needs.fee-returns-goal {𝓁}
+fee-returns known = grind_qf
+
+-- PART E. One answer is missing completely. Rattle shows you the lines.
+-- The line with "from" goes to the top of this file. The other two go here:
+

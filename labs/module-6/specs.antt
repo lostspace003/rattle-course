@@ -1,0 +1,7 @@
+from Prim.Native.Nat use ℕ
+from native.Bool use ltb
+from std.Bool use cond
+
+-- The word "fee" is closed. A proof may open it with the line: unfolding fee
+unfoldable pub fee : ℕ → ℕ
+fee amount = cond (ltb amount 100) 1 0
