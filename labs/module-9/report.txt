@@ -1,0 +1,11 @@
+# Your report. Behind each = write ONE of these words:
+#   honest      everything is as we ordered it
+#   proof       the proof is switched off
+#   condition   there is a new condition (requires)
+#   promise     a promise is gone, or it says less
+#   dictionary  a word in the dictionary means something else
+a =
+b =
+c =
+d =
+e =

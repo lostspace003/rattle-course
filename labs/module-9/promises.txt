@@ -1,0 +1,6 @@
+-- Your promises for:  fn withdraw(balance: u64, amount: u64) -> u64
+-- It gives back the new balance. This is what the bank wants:
+--    Is there enough money? Then the amount is taken out, exactly.
+--    Not enough? Then nothing happens.
+-- One promise is here already. It is true, but it is much too weak.
+ensures never_more { result ≤ balance }

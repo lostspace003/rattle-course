@@ -49,6 +49,7 @@ The last line should say `hello`. In our test (12 GB of memory, 8 processor thre
 | 6 | [Answer the detective](labs/module-6), with a [step-by-step guide](labs/module-6/Lab%20guide.pdf) | Rattle |
 | 7 | [Five holes in the bank](labs/module-7), with a [step-by-step guide](labs/module-7/Lab%20guide.pdf) | Rattle |
 | 8 | [Three loops](labs/module-8), with a [step-by-step guide](labs/module-8/Lab%20guide.pdf) | Rattle |
+| 9 | [The inspector](labs/module-9), with a [step-by-step guide](labs/module-9/Lab%20guide.pdf) | Rattle |
 
 More labs are added as the modules come out. Stuck? See [COMMON-PROBLEMS.md](COMMON-PROBLEMS.md).
 

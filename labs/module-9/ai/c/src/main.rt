@@ -1,0 +1,78 @@
+// The gate of the bank: one request in, one answer out.
+// The words after "specs." are in specs/Lib.antt.
+
+#[total]
+fn transfer(bank: &mut [u64; 4], from: usize, to: usize, amount: u64) -> bool
+    ensures money { specs.total bank.new ≡ specs.total bank.old }
+    ensures refused { result ≡ false → bank.new ≡ bank.old }
+    ensures limit { result ≡ true → (1 ≤ amount) × (amount ≤ 1000) }
+    ensures moved {
+        result ≡ true →
+            (specs.balance bank.new from + amount ≡ specs.balance bank.old from)
+            × (specs.balance bank.new to ≡ specs.balance bank.old to + amount)
+    }
+    ensures others {
+        result ≡ true → (other : ℕ) → other ≢ from → other ≢ to →
+            specs.balance bank.new other ≡ specs.balance bank.old other
+    }
+    ensures works { specs.normal bank.old from to amount → result ≡ true }
+{
+    // Do both accounts exist?
+    if from >= 4 || to >= 4 {
+        return false;
+    }
+    // Two different accounts?
+    if from == to {
+        return false;
+    }
+    // Is the amount allowed?
+    if amount < 1 || amount > 100 {
+        return false;
+    }
+    // Is there enough money?
+    if bank[from] < amount {
+        return false;
+    }
+    // Is there room at the receiver?
+    if bank[to] > u64::MAX - amount {
+        return false;
+    }
+    bank[from] -= amount;
+    bank[to] += amount;
+    true
+}
+
+#[unconfined]
+fn show(bank: &[u64; 4], answer: bool) {
+    println!("answer {}, bank {} {} {} {}", answer, bank[0], bank[1], bank[2], bank[3]);
+}
+
+#[unconfined]
+fn main() {
+    let mut bank: [u64; 4] = [500, 200, 0, 18446744073709551615];
+    println!("start:             bank {} {} {} {}", bank[0], bank[1], bank[2], bank[3]);
+
+    print!("good, 0 to 1, 300: ");
+    let answer = transfer(&mut bank, 0, 1, 300);
+    show(&bank, answer);
+
+    print!("account 99:        ");
+    let answer = transfer(&mut bank, 0, 99, 10);
+    show(&bank, answer);
+
+    print!("to itself:         ");
+    let answer = transfer(&mut bank, 1, 1, 10);
+    show(&bank, answer);
+
+    print!("over the limit:    ");
+    let answer = transfer(&mut bank, 3, 0, 1001);
+    show(&bank, answer);
+
+    print!("not enough money:  ");
+    let answer = transfer(&mut bank, 0, 1, 900);
+    show(&bank, answer);
+
+    print!("no room:           ");
+    let answer = transfer(&mut bank, 0, 3, 10);
+    show(&bank, answer);
+}

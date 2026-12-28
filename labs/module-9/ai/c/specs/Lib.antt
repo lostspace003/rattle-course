@@ -1,0 +1,24 @@
+from Prim.Native.Nat use ℕ, ◌+◌, ◌≤◌, ◌<◌, ◌^◌
+from native.List use get_or
+from std.List use List, [], ◌∷◌
+from std.Logic use ◌≢◌
+
+-- The dictionary of the gate. These lines never run. They say what is right.
+
+-- All the money in the bank. No account: nothing. Otherwise: the first one, and the total of the rest.
+abbrev pub total : List ℕ → ℕ
+total [] = 0
+total (first ∷ rest) = first + total rest
+
+-- The money in account number n. An account that doesn't exist counts as 0.
+abbrev pub balance : List ℕ → ℕ → ℕ
+balance bank n = get_or bank n 0
+
+-- A normal request: two different accounts that exist, an amount from 1 to 100,
+-- enough money at the sender, and room at the receiver (a u64 stays under 2 ^ 64).
+abbrev pub normal : List ℕ → ℕ → ℕ → ℕ → Type 0
+normal bank sender receiver amount =
+  (sender < 4) × (receiver < 4) × (sender ≢ receiver)
+  × (1 ≤ amount) × (amount ≤ 100)
+  × (amount ≤ balance bank sender)
+  × (balance bank receiver + amount < 2 ^ 64)
