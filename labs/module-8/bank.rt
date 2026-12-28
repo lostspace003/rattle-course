@@ -1,0 +1,51 @@
+// Lab 8: three loops. Your sentences go into proofs/Invariants.antt.
+
+// LOOP 1: two coins a day. The code is right.
+#[total]
+fn save(days: u64) -> u64
+    requires { days ≤ 1000 }
+    ensures { result ≡ days * 2 }
+{
+    let mut coins = 0;
+    let mut day = 0;
+    while day < days {
+        coins += 2;
+        day += 1;
+    }
+    coins
+}
+
+// LOOP 2: a debt. Every month, the customer pays 5. The sentence is right. Is the code?
+#[total]
+fn pay_back(months: u64) -> u64
+    requires { months ≤ 100 }
+    ensures { result ≡ 500 - months * 5 }
+{
+    let mut debt = 500;
+    let mut left = months;
+    while left > 0 {
+        debt -= 5;
+        if debt > 250 {
+            left -= 1;
+        }
+    }
+    debt
+}
+
+// LOOP 3: all the money in the bank. The code is right.
+#[total]
+fn bank_total(accounts: &[u64]) -> u64
+    requires { specs.total accounts.now < 2 ^ 64 }
+    ensures { result ≡ specs.total accounts.now }
+{
+    let mut sum = 0;
+    for &money in accounts {
+        sum += money;
+    }
+    sum
+}
+
+#[unconfined]
+fn main() {
+    println!("coins {}, debt {}, bank {}", save(10), pay_back(60), bank_total(&[70, 80, 1]));
+}

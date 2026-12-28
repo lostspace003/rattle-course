@@ -1,0 +1,30 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Prim.Native.Nat use ℕ, ◌+◌, ◌-◌, ◌*◌, ◌≤◌, ◌<◌
+from Rattle.bank.crate.given use save-given, pay_back-given, bank_total-given
+from Rattle.bank.specs use total
+from std.Path use ◌≡◌
+
+-- LOOP 1. What is true in every round? This sentence is true, but it says too little.
+abbrev pub save {𝓁} : save-given {𝓁, _}
+save = record {
+  loop-day = λ now. now.day ≤ now.days;
+  loop-day-measure = λ now. now.days - now.day;
+}
+
+-- LOOP 2. The sentence is right. The candle is missing: a number that gets smaller. A 7 never does.
+abbrev pub pay_back {𝓁} : pay_back-given {𝓁, _}
+pay_back = record {
+  loop-left = λ now. (now.debt + 5 * now.months ≡ 500 + 5 * now.left) × (now.left ≤ now.months);
+  loop-left-measure = λ now. 7;
+}
+
+-- LOOP 3. What's in the bag, plus what is still in the list: together that is ... ?
+-- now.sum                      what is in the bag
+-- total now.money-iterator     what is still in the list
+-- total now.accounts.now       all the money in the bank
+abbrev pub bank_total {𝓁} : bank_total-given {𝓁, _}
+bank_total = record {
+  loop-money = λ now. now.sum ≤ total now.accounts.now;
+}
