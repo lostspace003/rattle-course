@@ -1,0 +1,30 @@
+fn money(bank: &Bank) -> (u64, u64) {
+    (bank.accounts[0].money, bank.accounts[1].money)
+}
+
+fn main() {
+    let list = [
+        ("Anna", "Ben", 30, true), ("Ben", "Anna", 80, true), ("Anna", "Ben", 0, true), ("Anna", "Anna", 10, true),
+        ("Anna", "Ben", 500, false), ("Ben", "Anna", 1, false), ("Bem", "Anna", 5, false), ("Bem", "Bem", 5, false), ("Anna", "Bem", 20, false),
+    ];
+    let mut bank = Bank { accounts: Vec::new() };
+    bank.accounts.push(Account { owner: String::from("Anna"), money: 100 });
+    bank.accounts.push(Account { owner: String::from("Ben"), money: 50 });
+    for (from, to, amount, allowed) in list {
+        let before = money(&bank);
+        let done = match bank.transfer(from, to, amount) { Ok(()) => true, Err(_) => false };
+        let after = money(&bank);
+        let (all_before, all_after) = (before.0 + before.1, after.0 + after.1);
+        if done != allowed {
+            if allowed { println!("{from} sends {amount} to {to}: this should work, but it was refused."); } else { println!("{from} sends {amount} to {to}: this should be refused, but it was done."); }
+            return;
+        }
+        if all_before != all_after {
+            println!("{from} sends {amount} to {to}: the total was {all_before}, and now it is {all_after}.");
+            return;
+        }
+        if !done && before.0 != after.0 { println!("{from} sends {amount} to {to}: refused, but the money moved."); return; }
+        if done && from != to && amount > 0 && before.0 == after.0 { println!("{from} sends {amount} to {to}: it says done, but nothing moved."); return; }
+    }
+    println!("all fine");
+}

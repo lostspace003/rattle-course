@@ -1,0 +1,71 @@
+// Lab 3: our small bank. Gennoor Tech.
+// Look for YOUR TURN. Change only this file.
+#![dialect(Rust)]
+
+struct Account {
+    owner: String,
+    money: u64,
+}
+
+struct Bank {
+    accounts: Vec<Account>,
+}
+
+enum Problem {
+    NoSuchAccount,
+    NotEnoughMoney,
+}
+
+// Part A. YOUR TURN: this function only looks, but it asks for the whole account.
+// Make it borrow the account instead.
+fn show(account: Account) {
+    println!("{} has {}", account.owner, account.money);
+}
+
+// Part B. YOUR TURN: this function has to change the account.
+fn deposit(account: &Account, amount: u64) {
+    account.money += amount;
+}
+
+impl Bank {
+    fn find(&mut self, owner: &str) -> Result<&mut Account, Problem> {
+        self.accounts.iter_mut().find(|a| a.owner == owner).ok_or(Problem::NoSuchAccount)
+    }
+
+    fn total(&self) -> u64 {
+        self.accounts.iter().map(|a| a.money).sum()
+    }
+
+    // Part D. YOUR TURN: with some transfers, money disappears. Find out why, and repair it.
+    fn transfer(&mut self, from: &str, to: &str, amount: u64) -> Result<(), Problem> {
+        let source = self.find(from)?;
+        if source.money < amount {
+            return Err(Problem::NotEnoughMoney);
+        }
+        source.money -= amount;
+        self.find(to)?.money += amount;
+        Ok(())
+    }
+}
+
+fn main() {
+    let mut anna = Account { owner: String::from("Anna"), money: 60 };
+    show(&anna);
+    deposit(&mut anna, 40);
+    show(&anna);
+
+    let mut bank = Bank { accounts: Vec::new() };
+    bank.accounts.push(anna);
+    bank.accounts.push(Account { owner: String::from("Ben"), money: 50 });
+    println!("total: {}", bank.total());
+
+    for (from, to, amount) in [("Anna", "Ben", 30), ("Anna", "Ben", 500), ("Anna", "Bem", 20)] {
+        // Part C. YOUR TURN: one case is missing in this match.
+        match bank.transfer(from, to, amount) {
+            Ok(()) => println!("{from} sent {amount} to {to}"),
+            Err(Problem::NotEnoughMoney) => println!("refused: not enough money"),
+        }
+    }
+
+    println!("total: {}", bank.total());
+}
