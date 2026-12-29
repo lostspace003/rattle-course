@@ -20,7 +20,7 @@ Building the Rattle compiler yourself takes hours and a lot of memory. This down
 **No such computer?** You can still follow the course. Lab 1 needs only Python.
 
 ## Set up
-On Windows, start with [SETUP-WINDOWS.md](SETUP-WINDOWS.md). On Ubuntu, run these lines:
+On Windows, follow the [setup guide with pictures](Setup%20guide.pdf). It takes you from an empty computer to your first proved program. The short version is [SETUP-WINDOWS.md](SETUP-WINDOWS.md). On Ubuntu, run these lines:
 
 ```bash
 curl -fsSLO https://raw.githubusercontent.com/lostspace003/rattle-course/v1.0/install.sh
@@ -41,6 +41,7 @@ The last line should say `hello`. In our test (12 GB of memory, 8 processor thre
 ## Labs
 | Module | Lab | Needs |
 |---|---|---|
+| Start | Lab 0: Install everything, with a [step-by-step guide](Setup%20guide.pdf) | Windows 11 |
 | 1 | [Be the lazy one](labs/module-1), with a [step-by-step guide](labs/module-1/Lab%20guide.pdf) | Python 3.8 or newer |
 | 2 | [Break the messenger](labs/module-2), with a [step-by-step guide](labs/module-2/Lab%20guide.pdf) | Rattle |
 | 3 | [Find the missing money](labs/module-3), with a [step-by-step guide](labs/module-3/Lab%20guide.pdf) | Rattle |
@@ -52,7 +53,7 @@ The last line should say `hello`. In our test (12 GB of memory, 8 processor thre
 | 9 | [The inspector](labs/module-9), with a [step-by-step guide](labs/module-9/Lab%20guide.pdf) | Rattle |
 | 10 | [Final project: The agent and the gate](labs/module-10), with a [step-by-step guide](labs/module-10/Lab%20guide.pdf) | Rattle, Python 3 |
 
-More labs are added as the modules come out. Stuck? See [COMMON-PROBLEMS.md](COMMON-PROBLEMS.md).
+Stuck? See [COMMON-PROBLEMS.md](COMMON-PROBLEMS.md).
 
 ## Rights
 Rattle and its compiler: Copyright 2026 Anthropic PBC, Apache License 2.0, see [compiler/LICENSE](compiler/LICENSE) and [compiler/NOTICE](compiler/NOTICE). Labs, guides and setup script: Copyright 2026 Gennoor Tech, for your own learning.

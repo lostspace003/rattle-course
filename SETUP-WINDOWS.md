@@ -1,8 +1,10 @@
 # Set up on Windows
 
+Want pictures and a check after every step? Open the [setup guide](Setup%20guide.pdf).
+
 1. **Check your memory.** Task Manager > Performance > Memory should show 16 GB or more.
 
-2. **Install Ubuntu.** Open PowerShell as administrator and run the line below. Restart if Windows asks, then choose a user name and password for Ubuntu.
+2. **Install Ubuntu.** Open PowerShell as administrator and run the line below. Restart if Windows asks, then choose a user name and password for Ubuntu. It may already suggest a name: press Enter to keep it.
    ```powershell
    wsl --install -d Ubuntu-24.04
    ```
